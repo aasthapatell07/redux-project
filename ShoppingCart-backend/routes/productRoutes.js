@@ -4,11 +4,7 @@ const Product = require("../models/Product");
 const multer = require("multer");
 const path = require("path");
 
-
-// ========================================
 // 🔹 MULTER CONFIGURATION
-// ========================================
-
 const storage = multer.diskStorage({
   destination: function (req, file, cb) {
     cb(null, "uploads/");
@@ -17,14 +13,9 @@ const storage = multer.diskStorage({
     cb(null, Date.now() + path.extname(file.originalname));
   },
 });
-
 const upload = multer({ storage });
 
-
-// ========================================
 // 🔹 GET ALL PRODUCTS
-// ========================================
-
 router.get("/", async (req, res) => {
   try {
     const products = await Product.find().sort({ createdAt: -1 });
@@ -34,11 +25,7 @@ router.get("/", async (req, res) => {
   }
 });
 
-
-// ========================================
 // 🔹 GET SINGLE PRODUCT
-// ========================================
-
 router.get("/:id", async (req, res) => {
   try {
     const product = await Product.findById(req.params.id);
@@ -53,11 +40,7 @@ router.get("/:id", async (req, res) => {
   }
 });
 
-
-// ========================================
 // 🔹 CREATE PRODUCT (Single Image)
-// ========================================
-
 router.post("/", upload.single("thumbnail"), async (req, res) => {
   try {
     const product = new Product({
@@ -77,12 +60,7 @@ router.post("/", upload.single("thumbnail"), async (req, res) => {
     res.status(400).json({ message: error.message });
   }
 });
-
-
-// ========================================
 // 🔹 BULK INSERT (JSON ONLY)
-// ========================================
-
 router.post("/bulk", async (req, res) => {
   try {
     const products = await Product.insertMany(req.body);
@@ -91,10 +69,8 @@ router.post("/bulk", async (req, res) => {
     res.status(400).json({ message: error.message });
   }
 });
-// ========================================
-// UPDATE BULK IMAGES
-// ========================================
 
+// UPDATE BULK IMAGES
 router.put("/bulk-images", async (req, res) => {
   try {
 
@@ -118,10 +94,7 @@ router.put("/bulk-images", async (req, res) => {
   }
 });
 
-// ========================================
 // 🔹 DELETE SINGLE PRODUCT
-// ========================================
-
 router.delete("/:id", async (req, res) => {
   try {
     await Product.findByIdAndDelete(req.params.id);
@@ -131,11 +104,7 @@ router.delete("/:id", async (req, res) => {
   }
 });
 
-
-// ========================================
 // 🔹 DELETE ALL PRODUCTS
-// ========================================
-
 router.delete("/", async (req, res) => {
   try {
     await Product.deleteMany({});

@@ -1,23 +1,3 @@
-// import AddToCart from "./AddToCart";
-// import { Link } from "react-router-dom";
-
-// const Header = () => {
-//   return (
-//     <header className="header">
-//       <div className="logo">MyShop</div>
-
-//       <nav className="nav-links">
-//         {/* <Link to="/">Home</Link> */}
-//         <Link to="/">Products</Link>
-//         <Link to="/login">Login</Link>
-//       </nav>
-
-//       <AddToCart />
-//     </header>
-//   );
-// };
-
-// export default Header;
 import AddToCart from "./AddToCart";
 import { Link , useNavigate} from "react-router-dom";
 import { FaUserCircle } from "react-icons/fa";

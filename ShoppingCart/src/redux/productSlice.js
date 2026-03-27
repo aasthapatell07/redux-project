@@ -19,11 +19,7 @@ const productSlice = createSlice({
         builder.addCase(fetchProducts.fulfilled,(state,action)=>{
             state.status='success';
             state.items=action.payload;
-        })
-        // builder.addCase(fetchProducts.rejected,(state,action)=>{
-        //     state.status='error';
-        //     state.error=action.error.message;
-        // })  
+        }) 
     }
 })
 export default productSlice.reducer;

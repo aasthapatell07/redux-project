@@ -1,6 +1,6 @@
 import LakmeLipstick from "./assets/LakmeLipstick.jpg";
-import WhiteTop from "./assets/white.png";
-import HMBlackTop from "./assets/H&MBlackTop.jpg";
+import WhiteTop from "./assets/White.png";
+import HMBlackTop from "./assets/HMBlackTop.jpg";
 import LevisSkinnyJeans from "./assets/LevisSkinnyJeans.jpg";
 import ZaraFloralDress from "./assets/ZarafloralDress.jpg";
 import PumaHoddie from "./assets/PumaHoddie.jpg";
@@ -12,9 +12,9 @@ import AllenSollyBlazer from "./assets/Allen-SollyBlazer.jpg";
 import AdidasTrackPants from "./assets/AdidasTrackPants.jpg";
 import MaybellinePinkBlush from "./assets/MaybellinePinkBlush.jpg";
 import LakmeFoundation from "./assets/LakmeFoundation.jpg";
-import LorealMascara from "./assets/L'OrealMascara.jpg";
+import LorealMascara from "./assets/LorealMascara.jpg";
 import MACLipstick from "./assets/MACLipstick.jpg";
-import ColorbarCompact from "./assets/Colorbarcompact.jpg";
+import ColorbarCompact from "./assets/ColorbarCompact.jpg";
 import LakmeEyeliner from "./assets/LakmeEyeliner.jpg";
 import MaybellineHighlighter from "./assets/MaybellineHighLighter.jpg";
 import SwissBeautyPrimer from "./assets/Swissbeautyprimer.jpg";
@@ -23,7 +23,7 @@ import HudaBeautyEyeshadow from "./assets/HudabeautyEyeshadow.jpg";
 import LevisDenimJacket from "./assets/LevisDenimjacket.jpg";
 import BibaPlazzo from "./assets/BibaPlazzo.jpg";
 import OnlySweater from "./assets/OnlySweater.jpg";
-import HMBodycon from "./assets/H&Mbodycon.jpg";
+import HMBodycon from "./assets/HMbodycon.jpg";
 import EthnicKurti from "./assets/EthnicKurti.jpg";
 import GarnierBBCream from "./assets/GarnierBBCream.jpg";
 import RealTechniquesBrushes from "./assets/RealTechnniquesBrushes.jpg";
@@ -92,7 +92,7 @@ const Product = () => {
             <img src={imageMap[item._id]} alt={item.title} />
           </div>
 
-          <div className="product-info" />
+          <div className="product-info" >
           <h3>{item.brand} {item.title}</h3>
           <div className="product-details">
             <div>₹ {item.price}</div>
@@ -110,7 +110,7 @@ const Product = () => {
                 </button>
             }
           </div>
-
+</div>
         </div>
       ))}
     </div>
